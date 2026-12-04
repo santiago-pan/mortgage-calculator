@@ -32,7 +32,7 @@ Compare the two most common Dutch mortgage types side by side and see the full 3
 
 ## 🚀 Getting started
 
-**Requirements:** Node.js `>= 20.19`
+**Requirements:** Node.js `>= 22.19`
 
 ```bash
 git clone https://github.com/santiago-pan/mortgage-calculator.git
