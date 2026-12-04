@@ -8,14 +8,14 @@ A React + TypeScript single-page app that calculates and compares Annuity vs. Li
 
 ## Commands
 
-Despite the README mentioning `yarn`, this repo has a `package-lock.json` and no `yarn.lock` — use `npm`.
+Use `npm` (there is a `package-lock.json`, no `yarn.lock`).
 
-- `npm start` — run the dev server
-- `npm run build` — production build to `build/`
-- `npm test` — run tests in watch mode (Jest via react-scripts + React Testing Library)
-  - Single test file: `npm test -- Formulas-test` (matches `src/common/__tests__/Formulas-test.tsx`)
-  - `npm test -- --watchAll=false` for a single non-interactive run
-- `npm run deploy` — build, then sync `build/` to the `whathemortgage.com` S3 bucket and invalidate CloudFront (requires the `santiago` AWS CLI profile — do not run without explicit confirmation, it publishes to production)
+- `npm run dev` — run the Vite dev server
+- `npm run build` — type-check and build to `dist/`
+- `npm test` — run tests once (Vitest); `npm run test:watch` for watch mode
+  - Single test file: `npx vitest run Formulas-test`
+- `npm run lint` — ESLint
+- `npm run deploy` — build, sync `dist/` to S3 and invalidate CloudFront. Reads `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID` (and optionally `AWS_PROFILE`) from the environment — never hardcode these. Do not run without explicit confirmation, it publishes to production.
 
 ## Architecture
 
